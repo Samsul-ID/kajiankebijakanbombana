@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Kebijakan Daerah Kabupaten Bombana 2025-2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+        }
+        .tab-active {
+            background-color: #0369A1;
+            color: white;
+            border-color: #0369A1;
+        }
+        .tab-inactive {
+            background-color: white;
+            color: #475569;
+            border-color: #E2E8F0;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .smooth-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased scroll-smooth">
+
+    <nav class="sticky top-0 z-50 glass-panel shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🏛️</span>
+                    <span class="font-bold text-xl text-sky-900 tracking-tight">Kajian Kebijakan Bombana</span>
+                </div>
+                <div class="hidden md:flex space-x-6 text-sm font-semibold text-slate-600">
+                    <a href="#ringkasan" class="hover:text-sky-700 transition">Ringkasan</a>
+                    <a href="#analisis" class="hover:text-sky-700 transition">Analisis Dimensi</a>
+                    <a href="#komparasi" class="hover:text-sky-700 transition">Komparasi</a>
+                    <a href="#rekomendasi" class="px-4 py-2 bg-sky-700 text-white rounded-lg hover:bg-sky-800 transition">Rekomendasi</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-slate-900 text-white pt-20 pb-24 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 text-9xl flex flex-wrap gap-8 -z-0 pointer-events-none" aria-hidden="true">
+            📊 📈 📉 📋 📑 📊 📈 📉 📋 📑
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-sky-100">Evaluasi Holistik Setahun Kepemimpinan</h1>
+            <h2 class="text-2xl md:text-3xl font-medium mb-6 text-teal-300">Bupati H. Burhanuddin & Wakil Bupati Ahmad Yani</h2>
+            <p class="max-w-3xl mx-auto text-lg text-slate-300">Analisis kebijakan komprehensif mengukur dampak nyata pada 5 dimensi strategis di Kabupaten Bombana periode 2025 – 2026.</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+        
+        <!-- Executive Summary Section -->
+        <section id="ringkasan" class="mb-16">
+            <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-8">
+                <h2 class="text-2xl font-bold text-slate-800 mb-2">Ringkasan Eksekutif</h2>
+                <p class="text-slate-600 mb-8">Indikator makro pemerintahan Kabupaten Bombana 2025-2026.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="p-6 rounded-xl border-l-4 border-sky-500 bg-slate-50 hover:bg-sky-50 transition">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Ekonomi (PDRB)</h3>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-slate-800">5.8%</span>
+                            <span class="text-sm font-semibold text-emerald-600">▲ 0.4%</span>
+                        </div>
+                        <p class="mt-2 text-xs text-slate-600">Didorong hilirisasi nikel dan industri pengolahan.</p>
+                    </div>
+
+                    <div class="p-6 rounded-xl border-l-4 border-teal-500 bg-slate-50 hover:bg-teal-50 transition">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Prevalensi Stunting</h3>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-slate-800">22.4%</span>
+                            <span class="text-sm font-semibold text-emerald-600">▼ 3.2%</span>
+                        </div>
+                        <p class="mt-2 text-xs text-slate-600">Efek positif Ambulans Laut & Satgas Stunting Desa.</p>
+                    </div>
+
+                    <div class="p-6 rounded-xl border-l-4 border-amber-500 bg-slate-50 hover:bg-amber-50 transition">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Kemiskinan</h3>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-slate-800">10.1%</span>
+                            <span class="text-sm font-semibold text-amber-600">▼ 0.2%</span>
+                        </div>
+                        <p class="mt-2 text-xs text-slate-600">Penurunan melambat akibat inflasi pangan lokal.</p>
+                    </div>
+
+                    <div class="p-6 rounded-xl border-l-4 border-rose-500 bg-slate-50 hover:bg-rose-50 transition">
+                        <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Kualitas Lingkungan</h3>
+                        <div class="mt-2 flex items-baseline gap-2">
+                            <span class="text-3xl font-black text-slate-800">62.5</span>
+                            <span class="text-sm font-semibold text-rose-600">▼ 3 Poin</span>
+                        </div>
+                        <p class="mt-2 text-xs text-slate-600">Tekanan deforestasi dan dampak limbah tambang.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dimension Analysis Section -->
+        <section id="analisis" class="mb-20">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-800">Analisis Mendalam 5 Dimensi</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-slate-600">Navigasi antar tab untuk melihat pembedahan kebijakan per sektor.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+                <div class="flex flex-wrap border-b border-slate-200 bg-slate-50" id="tab-container">
+                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-bold text-center border-b-2 smooth-transition tab-active focus:outline-none" data-target="panel-ekonomi">💰 Ekonomi</button>
+                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-bold text-center border-b-2 smooth-transition tab-inactive focus:outline-none" data-target="panel-kesehatan">🏥 Kesehatan</button>
+                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-bold text-center border-b-2 smooth-transition tab-inactive focus:outline-none" data-target="panel-pendidikan">📚 Pendidikan</button>
+                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-bold text-center border-b-2 smooth-transition tab-inactive focus:outline-none" data-target="panel-sosial">🤝 Sosial</button>
+                    <button class="tab-btn flex-1 py-4 px-4 text-sm font-bold text-center border-b-2 smooth-transition tab-inactive focus:outline-none" data-target="panel-lingkungan">🌳 Lingkungan</button>
+                </div>
+
+                <div class="p-8">
+                    <!-- Ekonomi -->
+                    <div id="panel-ekonomi" class="tab-panel flex flex-col lg:flex-row gap-10">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Transformasi Struktural & Ketimpangan Spasial</h3>
+                            <p class="text-slate-600 mb-4">Kebijakan pro-investasi Bupati sangat efektif menarik modal masuk sebesar Rp 4.2 Triliun sepanjang 2025. Terjadi pergeseran ekstrem dari ekonomi agraris menuju ekstraktif industri.</p>
+                            <div class="bg-sky-50 rounded-lg p-5 mb-6 border border-sky-100 text-sm text-slate-700">
+                                <h4 class="font-bold text-sky-800 mb-2">🔍 Insight</h4>
+                                Meskipun PDRB naik, <strong>Gini Ratio naik ke 0.38</strong>. Terjadi inflasi lokal di Rumbia karena lonjakan permintaan properti pekerja tambang.
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>✅ Digitalisasi perizinan satu pintu (OSS).</li>
+                                <li>⚠️ Kurangnya perlindungan lahan sawah dari alih fungsi.</li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-slate-50 p-6 rounded-xl">
+                            <h4 class="text-center font-bold text-slate-700 mb-4 text-sm uppercase">Laju Pertumbuhan Sektoral (2024 vs 2025)</h4>
+                            <div class="chart-container"><canvas id="chart-ekonomi"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- Kesehatan -->
+                    <div id="panel-kesehatan" class="tab-panel hidden flex flex-col lg:flex-row gap-10">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Akselerasi Gizi & Layanan Kepulauan</h3>
+                            <p class="text-slate-600 mb-4">Alokasi 15% APBD untuk kesehatan difokuskan pada revitalisasi Posyandu dan pengadaan "Ambulans Laut" untuk Kabaena.</p>
+                            <div class="bg-teal-50 rounded-lg p-5 mb-6 border border-teal-100 text-sm text-slate-700">
+                                <h4 class="font-bold text-teal-800 mb-2">🔍 Insight</h4>
+                                Stunting turun signifikan, namun ada kenaikan kasus <strong>ISPA</strong> di wilayah pesisir akibat polusi udara industri tambang di Poleang.
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>✅ Penurunan angka kematian ibu dan anak.</li>
+                                <li>⚠️ Minimnya tenaga dokter spesialis di wilayah terpencil.</li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-slate-50 p-6 rounded-xl">
+                            <h4 class="text-center font-bold text-slate-700 mb-4 text-sm uppercase">Tren Prevalensi Stunting (Feb 25 - Feb 26)</h4>
+                            <div class="chart-container"><canvas id="chart-kesehatan"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- Pendidikan -->
+                    <div id="panel-pendidikan" class="tab-panel hidden flex flex-col lg:flex-row gap-10">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Peningkatan Kesejahteraan Guru</h3>
+                            <p class="text-slate-600 mb-4">Program "Bombana Cerdas" berhasil mengangkat ratusan guru honorer menjadi PPPK untuk stabilitas pengajaran.</p>
+                            <div class="bg-indigo-50 rounded-lg p-5 mb-6 border border-indigo-100 text-sm text-slate-700">
+                                <h4 class="font-bold text-indigo-800 mb-2">🔍 Insight</h4>
+                                Peningkatan status guru belum diimbangi dengan kenaikan skor literasi nasional karena kurangnya pelatihan IT bagi guru senior.
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>✅ Pengangkatan PPPK guru tercepat di Sultra.</li>
+                                <li>⚠️ Fasilitas laboratorium di pelosok masih kurang.</li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-slate-50 p-6 rounded-xl">
+                            <h4 class="text-center font-bold text-slate-700 mb-4 text-sm uppercase">Distribusi Status Guru (2026)</h4>
+                            <div class="chart-container"><canvas id="chart-pendidikan"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- Sosial -->
+                    <div id="panel-sosial" class="tab-panel hidden flex flex-col lg:flex-row gap-10">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Bantalan Sosial & Akurasi Data</h3>
+                            <p class="text-slate-600 mb-4">Gelontoran BLTD (Bantuan Langsung Tunai Daerah) membantu menahan laju kemiskinan saat transisi musim tanam.</p>
+                            <div class="bg-amber-50 rounded-lg p-5 mb-6 border border-amber-100 text-sm text-slate-700">
+                                <h4 class="font-bold text-amber-800 mb-2">🔍 Insight</h4>
+                                Bansos sering salah sasaran (Inclusion Error 15%) karena verifikasi DTKS yang terlambat di tingkat desa.
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>✅ Respon cepat bantuan bencana puting beliung.</li>
+                                <li>⚠️ Ketergantungan masyarakat pada hibah masih tinggi.</li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-slate-50 p-6 rounded-xl">
+                            <h4 class="text-center font-bold text-slate-700 mb-4 text-sm uppercase">Volume Bansos vs Kemiskinan</h4>
+                            <div class="chart-container"><canvas id="chart-sosial"></canvas></div>
+                        </div>
+                    </div>
+
+                    <!-- Lingkungan -->
+                    <div id="panel-lingkungan" class="tab-panel hidden flex flex-col lg:flex-row gap-10">
+                        <div class="flex-1">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">Dilema Ekologi & Hilirisasi</h3>
+                            <p class="text-slate-600 mb-4">Pertumbuhan ekonomi ekstraktif memberikan tekanan berat pada daya dukung lingkungan Bombana, terutama di Kabaena dan Poleang.</p>
+                            <div class="bg-emerald-50 rounded-lg p-5 mb-6 border border-emerald-100 text-sm text-slate-700">
+                                <h4 class="font-bold text-emerald-800 mb-2">🔍 Insight</h4>
+                                Penurunan Indeks Kualitas Air sebesar 8% di hilir sungai karena sedimentasi tailing tambang rakyat dan perusahaan besar.
+                            </div>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li>✅ Program "Bombana Hijau" penanaman mangrove.</li>
+                                <li>⚠️ Penegakan hukum terhadap tambang ilegal lemah.</li>
+                            </ul>
+                        </div>
+                        <div class="flex-1 bg-slate-50 p-6 rounded-xl">
+                            <h4 class="text-center font-bold text-slate-700 mb-4 text-sm uppercase">Capaian vs Target Lingkungan (Radar)</h4>
+                            <div class="chart-container"><canvas id="chart-lingkungan"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparative Section -->
+        <section id="komparasi" class="mb-20">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                <span>📍</span> Komparasi Kinerja Regional (Sultra)
+            </h2>
+            <div class="overflow-x-auto bg-white rounded-xl shadow-md border border-slate-200">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-600 uppercase text-xs font-bold tracking-wider">
+                            <th class="px-6 py-4 border-b">Kabupaten</th>
+                            <th class="px-6 py-4 border-b">Pertumbuhan Ekonomi</th>
+                            <th class="px-6 py-4 border-b">IPM</th>
+                            <th class="px-6 py-4 border-b">Status Kinerja</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm text-slate-700">
+                        <tr class="bg-sky-50 font-bold">
+                            <td class="px-6 py-4 border-b">Bombana</td>
+                            <td class="px-6 py-4 border-b">5.8%</td>
+                            <td class="px-6 py-4 border-b">71.2</td>
+                            <td class="px-6 py-4 border-b"><span class="px-2 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs">Sangat Baik</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 border-b">Kolaka</td>
+                            <td class="px-6 py-4 border-b">5.5%</td>
+                            <td class="px-6 py-4 border-b">72.4</td>
+                            <td class="px-6 py-4 border-b"><span class="px-2 py-1 bg-sky-100 text-sky-700 rounded-full text-xs">Stabil</span></td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 border-b">Konawe Selatan</td>
+                            <td class="px-6 py-4 border-b">5.1%</td>
+                            <td class="px-6 py-4 border-b">69.8</td>
+                            <td class="px-6 py-4 border-b"><span class="px-2 py-1 bg-amber-100 text-amber-700 rounded-full text-xs">Cukup</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Recommendations -->
+        <section id="rekomendasi" class="mb-20 bg-slate-900 rounded-3xl p-10 text-white">
+            <h2 class="text-3xl font-bold mb-8">Rekomendasi Strategis 2026</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-sky-500/20 rounded-full flex items-center justify-center text-xl shrink-0">1</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-sky-300">Diversifikasi Non-Tambang</h3>
+                            <p class="text-slate-400 text-sm mt-1">Mendorong hilirisasi sektor kelautan dan kelapa agar ekonomi tidak terjebak dalam *Dutch Disease* (ketergantungan nikel).</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-teal-500/20 rounded-full flex items-center justify-center text-xl shrink-0">2</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-teal-300">Digitalisasi Bansos (Bio-Metric)</h3>
+                            <p class="text-slate-400 text-sm mt-1">Mengintegrasikan data NIK dengan verifikasi lapangan berbasis GIS untuk meminimalkan *inclusion error* bantuan tunai.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-amber-500/20 rounded-full flex items-center justify-center text-xl shrink-0">3</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-amber-300">Satgas Lingkungan Independen</h3>
+                            <p class="text-slate-400 text-sm mt-1">Pembentukan tim pengawas lingkungan yang melibatkan LSM dan akademisi untuk audit rutin kualitas air pesisir.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 bg-indigo-500/20 rounded-full flex items-center justify-center text-xl shrink-0">4</div>
+                        <div>
+                            <h3 class="font-bold text-lg text-indigo-300">Pusat Pelatihan Skill Industri</h3>
+                            <p class="text-slate-400 text-sm mt-1">Membangun Balai Latihan Kerja (BLK) khusus spesialisasi teknik pertambangan bagi pemuda lokal agar terserap maksimal.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-10">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">&copy; 2026 Badan Perencanaan Pembangunan Daerah (BAPPEDA) Kabupaten Bombana. Dokumen ini disimulasikan untuk keperluan analisis kebijakan.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tab Navigation Logic
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabPanels = document.querySelectorAll('.tab-panel');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-target');
+                
+                // Update buttons UI
+                tabBtns.forEach(b => {
+                    b.classList.remove('tab-active');
+                    b.classList.add('tab-inactive');
+                });
+                btn.classList.add('tab-active');
+                btn.classList.remove('tab-inactive');
+
+                // Update panels visibility
+                tabPanels.forEach(panel => {
+                    if (panel.id === target) {
+                        panel.classList.remove('hidden');
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Charting Logic
+        window.onload = function() {
+            const commonOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } } }
+            };
+
+            // Ekonomi Chart (Bar)
+            new Chart(document.getElementById('chart-ekonomi'), {
+                type: 'bar',
+                data: {
+                    labels: ['Pertambangan', 'Pertanian', 'Perikanan', 'Jasa'],
+                    datasets: [
+                        { label: '2024 (%)', data: [7.2, 3.1, 2.5, 4.0], backgroundColor: '#94A3B8' },
+                        { label: '2025 (%)', data: [11.5, 2.8, 1.9, 5.2], backgroundColor: '#0EA5E9' }
+                    ]
+                },
+                options: commonOptions
+            });
+
+            // Kesehatan Chart (Line)
+            new Chart(document.getElementById('chart-kesehatan'), {
+                type: 'line',
+                data: {
+                    labels: ['Feb 25', 'Mei 25', 'Agu 25', 'Nov 25', 'Feb 26'],
+                    datasets: [{
+                        label: 'Prevalensi Stunting (%)',
+                        data: [25.6, 24.8, 24.1, 23.2, 22.4],
+                        borderColor: '#14B8A6',
+                        backgroundColor: 'rgba(20, 184, 166, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: commonOptions
+            });
+
+            // Pendidikan Chart (Doughnut)
+            new Chart(document.getElementById('chart-pendidikan'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['PNS', 'PPPK', 'Honorer'],
+                    datasets: [{
+                        data: [35, 45, 20],
+                        backgroundColor: ['#4338CA', '#6366F1', '#E2E8F0']
+                    }]
+                },
+                options: commonOptions
+            });
+
+            // Sosial Chart (Combo)
+            new Chart(document.getElementById('chart-sosial'), {
+                type: 'bar',
+                data: {
+                    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+                    datasets: [
+                        { label: 'Volume Bansos (M)', data: [12, 18, 15, 22], backgroundColor: '#F59E0B' },
+                        { label: 'Tingkat Kemiskinan (%)', data: [10.3, 10.2, 10.2, 10.1], type: 'line', borderColor: '#DC2626' }
+                    ]
+                },
+                options: commonOptions
+            });
+
+            // Lingkungan Chart (Radar)
+            new Chart(document.getElementById('chart-lingkungan'), {
+                type: 'radar',
+                data: {
+                    labels: ['Kualitas Air', 'Kualitas Udara', 'Tutupan Hutan', 'Sampah Terkelola', 'Lahan Hijau'],
+                    datasets: [
+                        { label: 'Target RPJMD', data: [80, 85, 75, 70, 80], borderColor: '#CBD5E1', borderDash: [5, 5] },
+                        { label: 'Capaian 2026', data: [62, 78, 60, 68, 65], borderColor: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.2)' }
+                    ]
+                },
+                options: {
+                    ...commonOptions,
+                    scales: { r: { suggestMin: 50, suggestMax: 100 } }
+                }
+            });
+        };
+    </script>
+</body>
+</html>
